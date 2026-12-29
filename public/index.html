@@ -3,58 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#F7F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121011" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Duel des dles</title>
+<title>Duel des dles — Démon Citron</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dc-tokens.css">
 <link rel="stylesheet" href="/style.css">
-<style>body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}</style>
+<script>
+  try {
+    const t = localStorage.getItem('dc_theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch {}
+</script>
 </head>
 <body>
 <!-- ENTRÉE : code d'accès (si activé) puis « qui es-tu ? » -->
-<div id="gateView" class="wrap hidden">
-  <div class="login card">
-    <h1>Duel des <span style="color:var(--accent)">dles</span></h1>
-    <div id="codeStep" class="hidden">
-      <div class="hint">Code d'accès</div>
-      <input id="code" type="password" autocomplete="current-password" placeholder="Code" maxlength="40" style="margin-top:10px">
-      <button class="primary" id="codeBtn" style="width:100%;margin-top:10px">Entrer</button>
-    </div>
-    <div id="whoStep" class="hidden">
-      <div class="hint">Qui es-tu ?</div>
-      <div class="who" id="who"></div>
-      <div class="hint" style="margin-top:4px">Nouveau ? Ajoute-toi :</div>
-      <div class="row" style="margin-top:8px;flex-wrap:nowrap">
-        <input id="newName" maxlength="24" placeholder="Ton prénom" style="flex:1;min-width:0">
-        <button class="primary" id="newBtn">Ajouter</button>
+<div id="gateView" class="gate-screen hidden">
+  <div class="gate-monogram" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="login card">
+      <a class="dc-seal-link gate-seal" href="https://demoncitron.com" title="Retour vers Démon Citron" aria-label="Démon Citron">
+        <svg viewBox="0 0 48 48" width="44" height="44" role="img" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="11" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.75"/>
+          <rect x="10" y="22" width="8" height="16" rx="2.5" fill="var(--podium-side)"/>
+          <rect x="20" y="13" width="8" height="25" rx="2.5" fill="var(--accent)"/>
+          <rect x="30" y="27" width="8" height="11" rx="2.5" fill="var(--podium-side)"/>
+          <circle cx="24" cy="8.5" r="2.5" fill="var(--gold)"/>
+        </svg>
+      </a>
+      <h1>Duel des <span>dles</span></h1>
+      <div id="codeStep" class="hidden">
+        <div class="hint">Code d'accès</div>
+        <input id="code" type="password" autocomplete="current-password" placeholder="Code" maxlength="40" style="margin-top:10px">
+        <button class="primary" id="codeBtn" style="width:100%;margin-top:10px">Entrer</button>
       </div>
+      <div id="whoStep" class="hidden">
+        <div class="hint">Qui es-tu ?</div>
+        <div class="who" id="who"></div>
+        <div class="hint" style="margin-top:4px">Nouveau ? Ajoute-toi :</div>
+        <div class="row" style="margin-top:8px;flex-wrap:nowrap">
+          <input id="newName" maxlength="24" placeholder="Ton prénom" style="flex:1;min-width:0">
+          <button class="primary" id="newBtn">Ajouter</button>
+        </div>
+      </div>
+      <div class="status" id="gateStatus" style="margin-top:10px"></div>
     </div>
-    <div class="status" id="gateStatus" style="margin-top:10px"></div>
   </div>
 </div>
 
 <!-- APP -->
 <div id="appView" class="wrap hidden">
-  <header>
-    <h1>Duel des <span>dles</span></h1>
-    <div class="row" id="headScore"></div>
+  <header class="app-header">
+    <div class="brand-lockup">
+      <a class="dc-seal-link" href="https://demoncitron.com" title="Retour vers Démon Citron" aria-label="Retour vers Démon Citron">
+        <svg viewBox="0 0 48 48" width="32" height="32" role="img" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="11" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="2"/>
+          <rect x="10" y="22" width="8" height="16" rx="2.5" fill="var(--podium-side)"/>
+          <rect x="20" y="13" width="8" height="25" rx="2.5" fill="var(--accent)"/>
+          <rect x="30" y="27" width="8" height="11" rx="2.5" fill="var(--podium-side)"/>
+          <circle cx="24" cy="8.5" r="2.6" fill="var(--gold)"/>
+        </svg>
+      </a>
+      <h1>Duel des <span>dles</span></h1>
+    </div>
+    <div class="row head-actions">
+      <button id="themeToggle" class="icon-btn" type="button" title="Changer de thème (Jour / Nuit)" aria-label="Changer de thème">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="row" id="headScore"></div>
+    </div>
   </header>
 
   <div id="banner" class="banner hidden"></div>
 
-  <div class="tabs">
-    <button data-tab="today" class="on"><span class="ti">📅</span>Jour<i class="tdot hidden" id="dotToday"></i></button>
-    <button data-tab="ranking"><span class="ti">🏆</span>Classement</button>
-    <button data-tab="shop"><span class="ti">🛒</span>Boutique<i class="tdot n hidden" id="dotShop"></i></button>
-    <button data-tab="profile"><span class="ti">👤</span>Profil</button>
-    <button data-tab="settings"><span class="ti">⚙️</span>Réglages</button>
-  </div>
+  <nav class="tabs" id="mainTabs" aria-label="Navigation principale">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <button data-tab="today" class="on">
+      <span class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Jour</span><i class="tdot hidden" id="dotToday"></i>
+    </button>
+    <button data-tab="ranking">
+      <span class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+      <span>Classement</span>
+    </button>
+    <button data-tab="shop">
+      <span class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <span>Boutique</span><i class="tdot n hidden" id="dotShop"></i>
+    </button>
+    <button data-tab="profile">
+      <span class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span>Profil</span>
+    </button>
+    <button data-tab="settings">
+      <span class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
+      <span>Réglages</span>
+    </button>
+  </nav>
   <div class="subnav hidden" id="subnav" role="tablist"></div>
 
   <!-- JOUR -->
@@ -74,7 +126,10 @@
       <div id="entryBox">
       <div class="pastebox">
         <textarea id="paste" placeholder="Colle tes textes de partage (tous d'un coup) : les scores se remplissent et s'enregistrent tout seuls"></textarea>
-        <button class="primary" id="pasteBtn" title="Coller le presse-papiers">📋 Coller</button>
+        <button class="primary" id="pasteBtn" title="Coller le presse-papiers">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          Coller
+        </button>
       </div>
       <div class="savebar"><span class="status" id="status"></span></div>
       <div class="entry-grid" id="entry"></div>
@@ -84,7 +139,10 @@
     <div class="card">
       <div class="row between" style="margin-bottom:12px">
         <h2 id="duelTitle" style="margin:0">Le duel</h2>
-        <button class="sm" id="shareImg">📸 Partager</button>
+        <button class="sm" id="shareImg">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+          Partager
+        </button>
       </div>
       <div id="duel"></div>
     </div>
@@ -194,9 +252,19 @@
     </div>
     </div>
     <div data-sub="app" class="hidden">
-    <div class="card hidden" id="xmasCard">
+    <div class="card">
       <h2>Apparence</h2>
-      <label class="switch"><input type="checkbox" id="xmasToggle"> 🎄 Mode Noël <span class="hint" style="margin:0">(neige, guirlande, déco)</span></label>
+      <div class="row between" style="margin-bottom:8px">
+        <span style="font-size:14px">Thème</span>
+        <div class="seg" id="themeSeg">
+          <button type="button" data-theme-set="auto">Auto</button>
+          <button type="button" data-theme-set="light">Jour</button>
+          <button type="button" data-theme-set="dark">Nuit</button>
+        </div>
+      </div>
+      <div class="hidden" id="xmasCard" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+        <label class="switch"><input type="checkbox" id="xmasToggle"> 🎄 Mode Noël <span class="hint" style="margin:0">(neige, guirlande, déco)</span></label>
+      </div>
     </div>
     <div class="card">
       <h2>Saisie rapide depuis le téléphone</h2>
@@ -226,16 +294,26 @@
   </section>
 </div>
 
-<button id="chatFab" class="chatfab hidden" title="Discussion" aria-label="Ouvrir la discussion">💬<i id="chatBadge" class="hidden">0</i></button>
+<button id="chatFab" class="chatfab hidden" title="Discussion" aria-label="Ouvrir la discussion">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  <i id="chatBadge" class="hidden">0</i>
+</button>
 <aside id="chatPanel" class="chatpanel hidden" aria-label="Discussion">
-  <div class="chathead"><b>💬 Discussion</b><button id="chatClose" class="ghost" aria-label="Fermer">✕</button></div>
+  <div class="chathead">
+    <b>Discussion</b>
+    <button id="chatClose" class="ghost icon-btn" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
   <div id="chatList" class="chatlist"></div>
   <form id="chatForm" class="chatform">
     <textarea id="chatInput" rows="1" maxlength="500" placeholder="Écris un message… (Entrée pour envoyer)"></textarea>
-    <button class="primary" id="chatSend" type="submit" aria-label="Envoyer">➤</button>
+    <button class="primary" id="chatSend" type="submit" aria-label="Envoyer">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    </button>
   </form>
 </aside>
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script type="module" src="/app.js"></script>
 </body>

@@ -4,10 +4,10 @@ import { pointsForRank } from './games.js';
 
 // ================= Raretés =================
 export const RARITIES = {
-  common: { name: 'Commune', color: '#9aa3b5', price: 50, dup: 15 },
-  rare: { name: 'Rare', color: '#3f8be5', price: 150, dup: 40 },
-  epic: { name: 'Épique', color: '#a66bf0', price: 400, dup: 100 },
-  legendary: { name: 'Légendaire', color: '#e5b53b', price: null, dup: 250 },
+  common: { name: 'Commune', color: '#8A7F83', price: 50, dup: 15 },
+  rare: { name: 'Rare', color: '#3B5B8A', price: 150, dup: 40 },
+  epic: { name: 'Épique', color: '#7A4E73', price: 400, dup: 100 },
+  legendary: { name: 'Légendaire', color: '#C99316', price: null, dup: 250 },
 };
 
 // ================= Objets d'avatar =================

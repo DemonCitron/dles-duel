@@ -1,0 +1,184 @@
+/* ==========================================================================
+   DÉMON CITRON — Design Tokens v1.1 (Japandi Contemporain × Bordeaux Enji)
+   Agnostique du framework : Astro, React, Python/static, Node, CSS natif.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Palette de marque (invariants) --- */
+  --dc-bordeaux: #741D2D;
+  --dc-bordeaux-deep: #4A111C;
+  --dc-bordeaux-light: #E06377;
+  --dc-lemon: #E8B931;
+  --dc-washi: #F3E9D2;
+  --dc-sumi: #1C1B1A;
+  --dc-leaf: #5B7F4B;
+
+  /* --- Mode Jour : Japandi Porcelaine & Lin --- */
+  --dc-bg: #F7F5F1;
+  --dc-surface: #FFFFFF;
+  --dc-surface-2: #EFECE6;
+  --dc-ink: #1A1517;
+  --dc-ink-muted: #685E61;
+  --dc-border: rgba(26, 21, 23, 0.085);
+  --dc-border-strong: rgba(26, 21, 23, 0.16);
+
+  /* Accentuation & états interactifs */
+  --dc-accent: #741D2D;
+  --dc-accent-hover: #5E1624;
+  --dc-accent-ink: #FFFFFF;
+  --dc-accent-soft: rgba(116, 29, 45, 0.085);
+  --dc-accent-line: rgba(116, 29, 45, 0.24);
+  --dc-focus-ring: rgba(116, 29, 45, 0.28);
+  --dc-scrim: rgba(26, 21, 23, 0.38);
+  --dc-lemon-soft: rgba(232, 185, 49, 0.22);
+
+  /* Sémantique harmonisée */
+  --dc-good: #3F6B46;
+  --dc-good-bg: rgba(63, 107, 70, 0.12);
+  --dc-warn: #9E690C;
+  --dc-warn-bg: rgba(232, 185, 49, 0.24);
+  --dc-bad: #B83232;
+  --dc-bad-bg: rgba(184, 50, 50, 0.12);
+
+  /* Data-viz & Joueurs (6 teintes chaudes harmonisées) */
+  --dc-cat-1: #741D2D; /* Enji */
+  --dc-cat-2: #C99316; /* Citron / Ocre */
+  --dc-cat-3: #4E7548; /* Sauge */
+  --dc-cat-4: #3B5B8A; /* Indigo doux */
+  --dc-cat-5: #C05A3C; /* Terracotta */
+  --dc-cat-6: #7A4E73; /* Prune douce */
+
+  /* Verre givré saturé (navigations, dock mobile, lecteur, modales) */
+  --dc-glass-bg: rgba(255, 255, 255, 0.80);
+  --dc-glass-card: rgba(255, 255, 255, 0.88);
+  --dc-glass-filter: blur(20px) saturate(1.5);
+  --dc-shadow: 0 3px 14px -6px rgba(26, 21, 23, 0.08);
+  --dc-shadow-hover: 0 12px 28px -12px rgba(26, 21, 23, 0.14);
+  --dc-ambient-glow: none;
+
+  /* Typographie & Échelle */
+  --dc-font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --dc-font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dc-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --dc-text-xs: 0.6875rem;   /* 11px */
+  --dc-text-sm: 0.8125rem;   /* 13px */
+  --dc-text-base: 0.9375rem; /* 15px */
+  --dc-text-lg: 1.125rem;    /* 18px */
+  --dc-text-xl: 1.375rem;    /* 22px */
+  --dc-text-2xl: clamp(1.625rem, 4vw, 2.25rem);
+
+  /* Géométrie, Mouvement & Couches */
+  --dc-radius-sm: 8px;
+  --dc-radius-md: 12px;
+  --dc-radius-lg: 14px;
+  --dc-radius-dock: 22px;
+  --dc-radius-pill: 999px;
+
+  --dc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dc-spring: cubic-bezier(0.34, 1.5, 0.5, 1);
+  --dc-dur-fast: 140ms;
+  --dc-dur-base: 240ms;
+  --dc-dur-slow: 380ms;
+
+  --dc-z-base: 0;
+  --dc-z-nav: 20;
+  --dc-z-player: 30;
+  --dc-z-modal: 40;
+  --dc-z-toast: 50;
+
+  /* Monogramme Komon (portail & écrans d'accueil uniquement) */
+  --dc-monogram-opacity: 0.065;
+}
+
+/* --- Mode Nuit : Charbon Chaud Japandi + Micro-halo Bordeaux --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --dc-bg: #121011;
+    --dc-surface: #1A1618;
+    --dc-surface-2: #241F21;
+    --dc-ink: #F5F1EE;
+    --dc-ink-muted: #ABA1A4;
+    --dc-border: rgba(245, 241, 238, 0.09);
+    --dc-border-strong: rgba(245, 241, 238, 0.18);
+
+    --dc-accent: #E06377;
+    --dc-accent-hover: #EA7A8C;
+    --dc-accent-ink: #140D0F;
+    --dc-accent-soft: rgba(224, 99, 119, 0.15);
+    --dc-accent-line: rgba(224, 99, 119, 0.30);
+    --dc-focus-ring: rgba(224, 99, 119, 0.35);
+    --dc-scrim: rgba(0, 0, 0, 0.62);
+    --dc-lemon-soft: rgba(232, 185, 49, 0.16);
+
+    --dc-good: #7CC288;
+    --dc-good-bg: rgba(124, 194, 136, 0.15);
+    --dc-warn: #E8B931;
+    --dc-warn-bg: rgba(232, 185, 49, 0.16);
+    --dc-bad: #F07B7B;
+    --dc-bad-bg: rgba(240, 123, 123, 0.15);
+
+    --dc-cat-1: #E06377;
+    --dc-cat-2: #E8B931;
+    --dc-cat-3: #7CC288;
+    --dc-cat-4: #7FA6DB;
+    --dc-cat-5: #E88B6E;
+    --dc-cat-6: #C48BB8;
+
+    --dc-glass-bg: rgba(26, 22, 24, 0.78);
+    --dc-glass-card: rgba(26, 22, 24, 0.88);
+    --dc-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.68);
+    --dc-shadow-hover: 0 18px 36px -14px rgba(0, 0, 0, 0.82);
+    --dc-ambient-glow: radial-gradient(ellipse 75% 40% at 50% 0%, rgba(116, 29, 45, 0.24), transparent 70%);
+
+    --dc-monogram-opacity: 0.065;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --dc-bg: #121011;
+  --dc-surface: #1A1618;
+  --dc-surface-2: #241F21;
+  --dc-ink: #F5F1EE;
+  --dc-ink-muted: #ABA1A4;
+  --dc-border: rgba(245, 241, 238, 0.09);
+  --dc-border-strong: rgba(245, 241, 238, 0.18);
+
+  --dc-accent: #E06377;
+  --dc-accent-hover: #EA7A8C;
+  --dc-accent-ink: #140D0F;
+  --dc-accent-soft: rgba(224, 99, 119, 0.15);
+  --dc-accent-line: rgba(224, 99, 119, 0.30);
+  --dc-focus-ring: rgba(224, 99, 119, 0.35);
+  --dc-scrim: rgba(0, 0, 0, 0.62);
+  --dc-lemon-soft: rgba(232, 185, 49, 0.16);
+
+  --dc-good: #7CC288;
+  --dc-good-bg: rgba(124, 194, 136, 0.15);
+  --dc-warn: #E8B931;
+  --dc-warn-bg: rgba(232, 185, 49, 0.16);
+  --dc-bad: #F07B7B;
+  --dc-bad-bg: rgba(240, 123, 123, 0.15);
+
+  --dc-cat-1: #E06377;
+  --dc-cat-2: #E8B931;
+  --dc-cat-3: #7CC288;
+  --dc-cat-4: #7FA6DB;
+  --dc-cat-5: #E88B6E;
+  --dc-cat-6: #C48BB8;
+
+  --dc-glass-bg: rgba(26, 22, 24, 0.78);
+  --dc-glass-card: rgba(26, 22, 24, 0.88);
+  --dc-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.68);
+  --dc-shadow-hover: 0 18px 36px -14px rgba(0, 0, 0, 0.82);
+  --dc-ambient-glow: radial-gradient(ellipse 75% 40% at 50% 0%, rgba(116, 29, 45, 0.24), transparent 70%);
+
+  --dc-monogram-opacity: 0.065;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

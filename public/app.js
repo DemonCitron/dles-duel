@@ -48,7 +48,16 @@ let scores = [], gameConfig = null, GAMES = [];
 let eco = { coins: {}, inventory: {}, chests: {}, plays: [], pending: {}, awards: [], shop: [], start: '', tomorrow: '' };
 let selDate = today(), forId = null, period = '30', statGame = null;
 
-const PALETTE = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767'];
+const PALETTE_LIGHT = ['#741D2D', '#C99316', '#4E7548', '#3B5B8A', '#C05A3C', '#7A4E73', '#4A7B7C', '#8C6450'];
+const PALETTE_DARK = ['#E06377', '#E8B931', '#7CC288', '#7FA6DB', '#E88B6E', '#C48BB8', '#7BB3B4', '#C2957E'];
+const isDarkTheme = () => {
+  const t = document.documentElement.dataset.theme;
+  if (t === 'dark') return true;
+  if (t === 'light') return false;
+  return matchMedia('(prefers-color-scheme: dark)').matches;
+};
+const activePalette = () => isDarkTheme() ? PALETTE_DARK : PALETTE_LIGHT;
+const PALETTE = PALETTE_LIGHT;
 const playerById = id => players.find(p => p.id === id);
 const nameOf = id => playerById(id)?.name || id;
 const emojiOf = id => playerById(id)?.emoji || '';
@@ -56,7 +65,7 @@ const label = id => (emojiOf(id) ? `${emojiOf(id)} ` : '') + nameOf(id);
 const activePlayers = () => players.filter(p => !p.archived);
 const colorIdx = id => { const p = playerById(id); if (!p) return -1; return p.color ?? (p.slot < 8 ? p.slot : -1); };
 const color = id => { const i = colorIdx(id); return i >= 0 ? `var(--c${i + 1})` : 'var(--cx)'; };
-const colorHex = id => { const i = colorIdx(id); return i >= 0 ? PALETTE[i] : '#6b7280'; };
+const colorHex = id => { const i = colorIdx(id); return i >= 0 ? activePalette()[i] : '#685E61'; };
 const dot = id => el('span', { class: 'dot', style: `background:${color(id)}` });
 const setGames = () => { GAMES = (gameConfig || DEFAULT_GAMES).map(resolveGame).filter(Boolean); };
 const activeGames = () => GAMES.filter(g => g.active);
@@ -335,6 +344,7 @@ function route() {
   const changed = tab !== curTab || sub !== curSub;
   curTab = tab; curSub = sub;
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
+  requestAnimationFrame(updateTabPill);
   for (const t of Object.keys(TABS)) $('#tab-' + t).classList.toggle('hidden', t !== tab);
   $('#tab-' + tab).querySelectorAll(':scope > [data-sub]').forEach(d => d.classList.toggle('hidden', d.dataset.sub !== sub));
   const nav = $('#subnav'); nav.innerHTML = ''; nav.classList.toggle('hidden', !subs.length);
@@ -463,7 +473,7 @@ function confetti(main) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (xmasOn()) return xmasBurst(c, main);
   c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
-  const cols = [main, '#e5b53b', '#6aaa64', '#e9ecf2', ...PALETTE];
+  const cols = [main, '#E8B931', '#741D2D', '#E06377', ...activePalette()];
   const parts = Array.from({ length: 160 }, () => ({ x: Math.random() * c.width, y: -Math.random() * c.height * 0.4, vx: (Math.random() - 0.5) * 6, vy: 2 + Math.random() * 5,
     s: (5 + Math.random() * 7) * devicePixelRatio, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[Math.floor(Math.random() * cols.length)] }));
   const t0 = performance.now();
@@ -482,41 +492,45 @@ $('#shareImg').addEventListener('click', async () => {
   const imgs = Object.fromEntries(await Promise.all(order.map(async p => [p, await avatarImage(avatarOf(p), colorHex(p), 128)])));
   const W = 1080, rowH = 64, colW = Math.min(170, Math.floor((W - 380) / Math.max(1, order.length)));
   const H = 260 + order.length * 92 + 70 + games.length * rowH + 90;
+  const dark = isDarkTheme();
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const font = (w, s, mono) => `${w} ${s}px ${mono ? '"JetBrains Mono", ui-monospace, monospace' : '"Space Grotesk", system-ui, sans-serif'}`;
-  x.fillStyle = '#0f1115'; x.fillRect(0, 0, W, H);
+  const font = (w, s, kind = 'ui') => `${w} ${s}px ${kind === 'mono' ? '"JetBrains Mono", ui-monospace, monospace' : kind === 'display' ? '"Shippori Mincho", Georgia, serif' : '"Plus Jakarta Sans", system-ui, sans-serif'}`;
+  const th = dark
+    ? { bg: '#121011', surf: '#1A1618', firstBg: '#271E14', ink: '#F5F1EE', muted: '#ABA1A4', accent: '#E06377', accentInk: '#140D0F', gold: '#E8B931', bad: '#F07B7B' }
+    : { bg: '#F7F5F1', surf: '#FFFFFF', firstBg: '#FAF3DF', ink: '#1A1517', muted: '#685E61', accent: '#741D2D', accentInk: '#FFFFFF', gold: '#C99316', bad: '#B83232' };
+  x.fillStyle = th.bg; x.fillRect(0, 0, W, H);
   const noel = xmasOn(); if (noel) decorateShare(x, W, H);
-  x.fillStyle = '#e9ecf2'; x.font = font(700, 56); x.fillText('Duel des ', 60, 100); const w1 = x.measureText('Duel des ').width;
-  x.fillStyle = noel ? '#e5483f' : '#6aaa64'; x.fillText(noel ? 'dles 🎄' : 'dles', 60 + w1, 100);
-  x.fillStyle = '#8b93a5'; x.font = font(500, 32); x.fillText(fmtLong(selDate), 60, 156);
+  x.fillStyle = th.ink; x.font = font(700, 56, 'display'); x.fillText('Duel des ', 60, 100); const w1 = x.measureText('Duel des ').width;
+  x.fillStyle = th.accent; x.fillText(noel ? 'dles 🎄' : 'dles', 60 + w1, 100);
+  x.fillStyle = th.muted; x.font = font(500, 30); x.fillText(fmtLong(selDate), 60, 156);
   let y = 220;
   order.forEach((p, i) => {
-    x.fillStyle = i === 0 ? '#2a2312' : '#171a21'; roundRect(x, 60, y, W - 120, 76, 14); x.fill();
-    if (i === 0) { x.strokeStyle = '#e5b53b'; x.lineWidth = 2; x.stroke(); }
+    x.fillStyle = i === 0 ? th.firstBg : th.surf; roundRect(x, 60, y, W - 120, 76, 14); x.fill();
+    if (i === 0) { x.strokeStyle = th.gold; x.lineWidth = 2; x.stroke(); }
     if (imgs[p]) x.drawImage(imgs[p], 70, y + 10, 56, 56); else { x.fillStyle = colorHex(p); x.beginPath(); x.arc(110, y + 38, 12, 0, 7); x.fill(); }
-    x.fillStyle = '#8b93a5'; x.font = font(700, 30, true); x.fillText(`${pl[p]}.`, 140, y + 49);
-    x.fillStyle = '#e9ecf2'; x.font = font(700, 34); x.fillText(`${label(p)}${p === r.dayWinner ? '  🏆' : ''}`, 200, y + 50);
-    x.font = font(700, 38, true); x.textAlign = 'right'; x.fillText(`${r.points[p]} pts`, W - 90, y + 52);
-    if (r.bonus?.[p]) { const pw = x.measureText(`${r.points[p]} pts`).width; x.font = font(700, 24, true); x.fillStyle = r.bonus[p] > 0 ? '#e5b53b' : '#d65c5c'; x.fillText(`🃏 ${signed(r.bonus[p])}`, W - 110 - pw, y + 50); }
+    x.fillStyle = th.muted; x.font = font(700, 30, 'mono'); x.fillText(`${pl[p]}.`, 140, y + 49);
+    x.fillStyle = th.ink; x.font = font(700, 34); x.fillText(`${label(p)}${p === r.dayWinner ? '  🏆' : ''}`, 200, y + 50);
+    x.font = font(700, 38, 'mono'); x.textAlign = 'right'; x.fillText(`${r.points[p]} pts`, W - 90, y + 52);
+    if (r.bonus?.[p]) { const pw = x.measureText(`${r.points[p]} pts`).width; x.font = font(700, 24, 'mono'); x.fillStyle = r.bonus[p] > 0 ? th.gold : th.bad; x.fillText(`🃏 ${signed(r.bonus[p])}`, W - 110 - pw, y + 50); }
     x.textAlign = 'left';
     y += 92;
   });
   y += 30;
-  x.font = font(500, 24); x.fillStyle = '#8b93a5';
+  x.font = font(600, 24); x.fillStyle = th.muted;
   order.forEach((p, i) => { x.textAlign = 'center'; x.fillText(nameOf(p).slice(0, 10), 380 + colW * i + colW / 2, y); });
   x.textAlign = 'left'; y += 20;
   for (const g of games) {
-    x.fillStyle = '#171a21'; roundRect(x, 60, y, W - 120, rowH - 8, 10); x.fill();
-    x.fillStyle = '#e9ecf2'; x.font = font(500, 28); x.fillText(`${g.ic} ${g.name}`, 80, y + 38);
+    x.fillStyle = th.surf; roundRect(x, 60, y, W - 120, rowH - 8, 10); x.fill();
+    x.fillStyle = th.ink; x.font = font(500, 28); x.fillText(`${g.ic} ${g.name}`, 80, y + 38);
     order.forEach((p, i) => {
       const v = r.docs[p]?.[g.id], cx = 380 + colW * i + colW / 2;
-      if (isWin(r.perGame[g.id], p)) { x.fillStyle = '#6aaa64'; roundRect(x, cx - colW / 2 + 8, y + 6, colW - 16, rowH - 20, 8); x.fill(); x.fillStyle = '#0b0d10'; }
-      else x.fillStyle = v === 'X' ? '#d65c5c' : '#e9ecf2';
-      x.font = font(700, 28, true); x.textAlign = 'center'; x.fillText(fmtV(v), cx, y + 38); x.textAlign = 'left';
+      if (isWin(r.perGame[g.id], p)) { x.fillStyle = th.accent; roundRect(x, cx - colW / 2 + 8, y + 6, colW - 16, rowH - 20, 8); x.fill(); x.fillStyle = th.accentInk; }
+      else x.fillStyle = v === 'X' ? th.bad : th.ink;
+      x.font = font(700, 28, 'mono'); x.textAlign = 'center'; x.fillText(fmtV(v), cx, y + 38); x.textAlign = 'left';
     });
     y += rowH;
   }
-  x.fillStyle = '#8b93a5'; x.font = font(500, 22); x.fillText('Points par jeu selon la place : 10 · 7 · 5 · 3 · 2 · 1', 60, H - 40);
+  x.fillStyle = th.muted; x.font = font(500, 22); x.fillText('Démon Citron · Points par jeu selon la place : 10 · 7 · 5 · 3 · 2 · 1', 60, H - 40);
   const blob = await new Promise(res => c.toBlob(res, 'image/png'));
   const file = new File([blob], `duel-dles-${selDate}.png`, { type: 'image/png' });
   try {
@@ -774,7 +788,7 @@ function renderPlayers() {
   for (const p of players) {
     const nScores = scores.filter(s => s.player === p.id).length;
     const nameBox = el('div', {}, el('b', {}, p.name), p.id === meId ? ' (toi)' : '', el('small', {}, `${nScores} jour${nScores > 1 ? 's' : ''} de scores${p.archived ? ' · archivé' : ''}`),
-      el('div', { class: 'swatches' }, ...PALETTE.map((hex, i) => el('button', { class: colorIdx(p.id) === i ? 'on' : '', style: `background:${hex}`, title: 'Choisir cette couleur', 'aria-label': `Couleur ${i + 1}`, onclick: () => patchPlayer(p.id, { color: i }) }))));
+      el('div', { class: 'swatches' }, ...activePalette().map((hex, i) => el('button', { class: colorIdx(p.id) === i ? 'on' : '', style: `background:${hex}`, title: 'Choisir cette couleur', 'aria-label': `Couleur ${i + 1}`, onclick: () => patchPlayer(p.id, { color: i }) }))));
     const rename = () => {
       const inp = el('input', { value: p.name, maxlength: 24, style: 'width:100%' });
       const ok = async () => { try { await api(`/api/players/${p.id}`, { method: 'PATCH', body: JSON.stringify({ name: inp.value }) }); await refresh(); } catch (e) { if (!(e instanceof Locked)) setStatus(e.message, 'err', '#pStatus'); } };
@@ -1213,6 +1227,31 @@ function renderDots() {
   const n = (eco.chests[meId] || []).length, ds = $('#dotShop');
   ds.textContent = n || ''; ds.classList.toggle('hidden', !n); ds.title = `${n} coffre${n > 1 ? 's' : ''} à ouvrir`;
 }
+
+// ================= Thème Jour / Nuit & Marqueur actif glissant =================
+function updateTabPill() {
+  const nav = $('#mainTabs'), pill = nav?.querySelector('.tab-pill'), on = nav?.querySelector('button.on');
+  if (!pill || !on || !on.offsetWidth) return;
+  pill.style.width = `${on.offsetWidth}px`;
+  pill.style.transform = `translateX(${on.offsetLeft}px)`;
+  pill.style.opacity = '1';
+}
+addEventListener('resize', updateTabPill);
+
+function applyTheme(mode) {
+  if (mode === 'light' || mode === 'dark') {
+    document.documentElement.dataset.theme = mode;
+    store.set('dc_theme', mode);
+  } else {
+    delete document.documentElement.dataset.theme;
+    store.set('dc_theme', null);
+  }
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.themeSet === (mode || 'auto')));
+  if (meId) renderAll();
+}
+$('#themeToggle')?.addEventListener('click', () => applyTheme(isDarkTheme() ? 'light' : 'dark'));
+document.querySelectorAll('#themeSeg button').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet === 'auto' ? null : b.dataset.themeSet)));
+applyTheme(store.get('dc_theme'));
 
 // ================= Mode Noël =================
 applyXmas(xmasEnabled());

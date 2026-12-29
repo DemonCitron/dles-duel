@@ -495,7 +495,7 @@ async function readJson(req, limit) { const t = await readBody(req, limit); try 
 // ne puisse jamais mélanger une ancienne et une nouvelle version après une mise à jour.
 const VERSION = crypto.createHash('sha1').update(fs.readdirSync(PUBLIC).sort().map(f => fs.readFileSync(path.join(PUBLIC, f))).reduce((a, b) => Buffer.concat([a, b]), Buffer.alloc(0))).digest('hex').slice(0, 10);
 const REWRITE = {
-  '/index.html': s => s.replace(/(href|src)="\/(style\.css|app\.js)"/g, `$1="/$2?v=${VERSION}"`),
+  '/index.html': s => s.replace(/(href|src)="\/(dc-tokens\.css|style\.css|app\.js)"/g, `$1="/$2?v=${VERSION}"`),
   ...Object.fromEntries(['/app.js', '/economy.js', '/avatar.js', '/xmas.js'].map(f => [f, s => s.replace(/from '\.\/(\w+)\.js'/g, `from './$1.js?v=${VERSION}'`)])),
   '/sw.js': s => s.replace(/__VERSION__/g, VERSION),
 };

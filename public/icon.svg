@@ -1,11 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f1115"/>
-  <g transform="translate(96 136)">
-    <rect x="0" y="0" width="100" height="100" rx="18" fill="#3d8fe0"/>
-    <rect x="120" y="0" width="100" height="100" rx="18" fill="#6aaa64"/>
-    <rect x="240" y="0" width="100" height="100" rx="18" fill="#e85f3e"/>
-    <rect x="0" y="140" width="100" height="100" rx="18" fill="#2a2f3a"/>
-    <rect x="120" y="140" width="100" height="100" rx="18" fill="#e5b53b"/>
-    <rect x="240" y="140" width="100" height="100" rx="18" fill="#2a2f3a"/>
-  </g>
+  <rect width="512" height="512" rx="118" fill="#121011"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="rgba(245,241,238,0.14)" stroke-width="12"/>
+  <rect x="106" y="236" width="84" height="172" rx="26" fill="#3A3336"/>
+  <rect x="214" y="140" width="84" height="268" rx="26" fill="#E06377"/>
+  <rect x="322" y="288" width="84" height="120" rx="26" fill="#3A3336"/>
+  <circle cx="256" cy="92" r="26" fill="#E8B931"/>
 </svg>
