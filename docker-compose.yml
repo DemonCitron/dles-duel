@@ -1,6 +1,6 @@
 services:
   duel-dles:
-    image: ghcr.io/vatax3/dles-duel:latest   # image construite par GitHub Actions (amd64 + arm64)
+    image: ghcr.io/demoncitron/dles-duel:latest   # image construite par GitHub Actions (amd64 + arm64)
     build: .                                  # ou construite en local : docker compose up -d --build
     container_name: duel-dles
     restart: unless-stopped
