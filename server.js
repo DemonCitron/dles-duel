@@ -515,7 +515,7 @@ function serveStatic(req, res, urlPath, query) {
   if (!f) return send(res, 404, 'Introuvable');
   const isHtml = f.ext === '.html';
   const cache = isHtml || rel === '/sw.js' || rel === '/manifest.webmanifest' ? 'no-cache'
-    : query.has('v') ? 'public, max-age=31536000, immutable' : (f.ext === '.png' || f.ext === '.svg' ? 'public, max-age=86400' : 'no-cache');
+    : query.has('v') ? 'public, max-age=31536000, immutable' : (f.ext === '.png' || f.ext === '.svg' ? 'public, max-age=300, must-revalidate' : 'no-cache');
   if (req.headers['if-none-match'] === f.etag) { res.writeHead(304, { ETag: f.etag, 'Cache-Control': cache }); return res.end(); }
   send(res, 200, f.data, { 'Content-Type': MIME[f.ext] || 'application/octet-stream', 'Cache-Control': cache, ETag: f.etag });
 }
