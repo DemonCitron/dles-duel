@@ -28,6 +28,7 @@
   --dc-accent: #741D2D;
   --dc-accent-hover: #5E1624;
   --dc-accent-ink: #FFFFFF;
+  --dc-stamp: #741D2D;
   --dc-accent-soft: rgba(116, 29, 45, 0.085);
   --dc-accent-line: rgba(116, 29, 45, 0.24);
   --dc-focus-ring: rgba(116, 29, 45, 0.28);
@@ -107,6 +108,7 @@
     --dc-accent: #E06377;
     --dc-accent-hover: #EA7A8C;
     --dc-accent-ink: #140D0F;
+    --dc-stamp: #E8C5B0;
     --dc-accent-soft: rgba(224, 99, 119, 0.15);
     --dc-accent-line: rgba(224, 99, 119, 0.30);
     --dc-focus-ring: rgba(224, 99, 119, 0.35);
@@ -150,6 +152,7 @@
   --dc-accent: #E06377;
   --dc-accent-hover: #EA7A8C;
   --dc-accent-ink: #140D0F;
+  --dc-stamp: #E8C5B0;
   --dc-accent-soft: rgba(224, 99, 119, 0.15);
   --dc-accent-line: rgba(224, 99, 119, 0.30);
   --dc-focus-ring: rgba(224, 99, 119, 0.35);
