@@ -38,7 +38,7 @@
   --cx: var(--dc-ink-muted);
 
   --mono: var(--dc-font-mono);
-  --podium-side: #CFC7BC;
+  --tile-muted: #E3DDD4;
   --monogram-url: url('/monogram-light.svg');
 }
 
@@ -46,7 +46,7 @@
   :root:not([data-theme="light"]) {
     --c7: #7BB3B4;
     --c8: #C2957E;
-    --podium-side: #3A3336;
+    --tile-muted: #2A2426;
     --monogram-url: url('/monogram-dark.svg');
   }
 }
@@ -54,12 +54,12 @@
 :root[data-theme="dark"] {
   --c7: #7BB3B4;
   --c8: #C2957E;
-  --podium-side: #3A3336;
+  --tile-muted: #2A2426;
   --monogram-url: url('/monogram-dark.svg');
 }
 
 :root[data-theme="light"] {
-  --podium-side: #CFC7BC;
+  --tile-muted: #E3DDD4;
   --monogram-url: url('/monogram-light.svg');
 }
 
@@ -580,12 +580,12 @@ td.x { color: var(--bad); }
 .empty::before {
   content: '';
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   background-color: var(--text);
-  opacity: 0.18;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='6' y='22' width='10' height='18' rx='3'/%3E%3Crect x='19' y='12' width='10' height='28' rx='3'/%3E%3Crect x='32' y='27' width='10' height='13' rx='3'/%3E%3Ccircle cx='24' cy='6.5' r='3'/%3E%3C/svg%3E") no-repeat center / contain;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='6' y='22' width='10' height='18' rx='3'/%3E%3Crect x='19' y='12' width='10' height='28' rx='3'/%3E%3Crect x='32' y='27' width='10' height='13' rx='3'/%3E%3Ccircle cx='24' cy='6.5' r='3'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0.16;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='19' height='19' rx='5'/%3E%3Crect x='26' y='3' width='19' height='19' rx='5' opacity='.45'/%3E%3Crect x='3' y='26' width='19' height='19' rx='5' opacity='.45'/%3E%3Crect x='26' y='26' width='19' height='19' rx='5'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='19' height='19' rx='5'/%3E%3Crect x='26' y='3' width='19' height='19' rx='5' opacity='.45'/%3E%3Crect x='3' y='26' width='19' height='19' rx='5' opacity='.45'/%3E%3Crect x='26' y='26' width='19' height='19' rx='5'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* ================= 4 États UI : Skeleton ton sur ton ================= */
